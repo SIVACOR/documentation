@@ -1,25 +1,23 @@
 # Signing key
 
 Every package SIVACOR verifies comes with a TRO declaration and a detached
-signature over it (the `.jsonld` and `.sig` files in the package's `tro`
-folder). The signature is made with the key on this page.
+signature  (the `.jsonld` and `.sig` files in the package's `tro`
+folder). 
 
-The TRO also carries a copy of the public key (`trov:publicKey`), but that copy
-cannot vouch for itself: anyone can sign a declaration with a key of their own
-and embed that key. To know that a TRO was signed by SIVACOR, check its
-signature against the key published here, outside the TRO.
+The signature is made with the key that is described on this page.
+The TRO also embeds a copy of the public key (`trov:publicKey`). 
 
 (signing-key-fingerprint)=
 ## Fingerprint
 
-The current signing key has this fingerprint:
+The current signing key has the following fingerprint:
 
 ```
 F7DB 4853 9F20 7AD4 612D  C408 D8BB 2071 862A FF4A
 ```
 
-It is what to compare: a key is identified by its fingerprint, not by its name
-or e-mail address, which anyone can put in a key of their own.
+Keys are  identified by their fingerprint, and this fingerprint can be used to look up additional information about the key, such as  name
+or e-mail address (see below why the converse does not guarantee authenticity).
 
 | | |
 |---|---|
@@ -29,31 +27,35 @@ or e-mail address, which anyone can put in a key of their own.
 | User IDs | `SIVACOR TRS <editors@sivacor.org>`, `Admin SIVACOR <admin@sivacor.org>` |
 | Status | current |
 
-## The key
+## Key locations
 
 The canonical copy of the key is the file at
 
 **<https://docs.sivacor.org/keys/sivacor-trs.asc>**
 
-That address is stable, and is the one to use from scripts. The block below is
-the same file, included into this page when the site is built, so the two
-cannot differ.
+containing
 
 ```{literalinclude} ../keys/sivacor-trs.asc
 ```
 
+### Web Key Directory
+
 The key is also published from the sivacor.org domain itself, through a
-[Web Key Directory](https://wiki.gnupg.org/WKD), so GnuPG can fetch it by
-e-mail address:
+[Web Key Directory](https://wiki.gnupg.org/WKD). GnuPG can fetch it by
+e-mail address from [that location](https://openpgpkey.sivacor.org/):
 
 ```bash
 gpg --auto-key-locate clear,wkd,nodefault --locate-external-keys editors@sivacor.org
 ```
 
-It is on [keys.openpgp.org](https://keys.openpgp.org/search?q=F7DB48539F207AD4612DC408D8BB2071862AFF4A)
-too, with both addresses confirmed. That server publishes an e-mail address on
-a key only after the owner of the mailbox has confirmed it, so a lookup there by
-address is also a check that the key belongs to SIVACOR:
+Identifying the key this way verifies that those controlling the sivacor.org domain have published the key. This is evidence that the key came from us.
+
+### Key Servers
+
+Keys can also be published on key servers. Not all keyservers are equally trustworthy.
+
+The key is on [keys.openpgp.org](https://keys.openpgp.org/search?q=F7DB48539F207AD4612DC408D8BB2071862AFF4A). The `keys.openpgp.org` server only [publishes an e-mail address on
+a key after the owner of the mailbox has confirmed it](https://keys.openpgp.org/about/api/). Both of the email addresses listed on our key have been confirmed. This verifies that those controlling those email addresses are the ones who created the key. 
 
 ```bash
 gpg --keyserver hkps://keys.openpgp.org --recv-keys F7DB48539F207AD4612DC408D8BB2071862AFF4A
@@ -61,7 +63,7 @@ gpg --keyserver hkps://keys.openpgp.org --recv-keys F7DB48539F207AD4612DC408D8BB
 
 A copy is also on the [Ubuntu key server](https://keyserver.ubuntu.com/pks/lookup?search=0xF7DB48539F207AD4612DC408D8BB2071862AFF4A&fingerprint=on&op=index).
 That server accepts uploads from anyone, so it is a convenience, not a source
-of trust: confirm the fingerprint against this page.
+of trust.
 
 (signing-key-list)=
 ## Key list
@@ -197,7 +199,5 @@ changed, so an older TRO keeps whatever was current when it was made.
 | 2026-10 | TRS identifier (`trov:wasAssembledBy` / `@id`) changed from the generic `trs` to `https://sivacor.org/`, with the move to `tro-utils` 0.5. The [key list](#signing-key-list) gives both. |
 | 2026-11-17 | [Key list](#signing-key-list) published. |
 
-The contact address that a TRO gives for SIVACOR (`trov:wasAssembledBy` /
-`trov:contact`) was the placeholder `email@goes.here` in TROs signed before 2025-12-13, such as
-one signed on 2025-12-10, and has been `admin@sivacor.org` since. Either way, the TRO was signed by the key
-above, and <support@sivacor.org> is the address to write to.
+Before 2025-12-13, while SIVACOR was very much in pilot phase, TROs listed `email@goes.here` under `trov:wasAssembledBy` /
+`trov:contact`. All later TROs list  `admin@sivacor.org`.
