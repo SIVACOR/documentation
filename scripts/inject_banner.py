@@ -14,7 +14,8 @@ point), so it depends on nothing at runtime: no fetch, no Girder, no
 Usage::
 
     python scripts/inject_banner.py [--config banner.yml] [--html-dir _build/html]
-    python scripts/inject_banner.py --preview "2026-09-19 14:03 UTC"
+    python scripts/inject_banner.py --preview "2026-09-19 14:03 UTC" \\
+        --preview-link URL --preview-link-text "View pull request #42"
 
 A missing config, ``enabled: false``, or an empty message is a no-op with exit
 status 0, so the deploy workflow can call this unconditionally. Re-running over
@@ -23,7 +24,9 @@ an already-injected tree is also a no-op.
 ``--preview`` is for builds published somewhere other than the live site (the
 Cloudflare Pages PR previews): it always raises a banner saying so, stamped
 with the build time. If ``banner.yml`` is enabled as well, the preview note is
-prepended to that announcement rather than replacing it.
+prepended to that announcement rather than replacing it. ``--preview-link``
+makes the banner link back to the pull request the preview was built from; it
+replaces the announcement's own link, if any, since a banner has only one.
 """
 
 from __future__ import annotations
@@ -250,14 +253,26 @@ def with_id(cfg: dict) -> dict:
     return {**cfg, "id": digest}
 
 
-def preview_config(built_at: str, announcement: dict | None) -> dict:
-    """Banner for a preview deploy: the preview note, merged with any announcement."""
+def preview_config(
+    built_at: str,
+    announcement: dict | None,
+    link: str = "",
+    link_text: str = "",
+) -> dict:
+    """Banner for a preview deploy: the preview note, merged with any announcement.
+
+    ``link`` / ``link_text`` (the pull request) override the announcement's own
+    link when given.
+    """
     note = PREVIEW_NOTE.format(built_at=built_at.strip())
     if announcement is None:
-        return with_id(
-            {"level": "info", "message": note, "link": "", "link_text": "", "expires": ""}
-        )
-    return with_id({**announcement, "message": f"{note} {announcement['message']}"})
+        cfg = {"level": "info", "message": note, "link": "", "link_text": "", "expires": ""}
+    else:
+        cfg = {**announcement, "message": f"{note} {announcement['message']}"}
+    if link:
+        cfg["link"] = link
+        cfg["link_text"] = link_text or "View pull request"
+    return with_id(cfg)
 
 
 def load_config(path: Path) -> dict | None:
@@ -330,11 +345,19 @@ def main() -> None:
         help="always inject a 'preview build' banner stamped with this build time, "
         "merged with banner.yml if that is enabled",
     )
+    parser.add_argument(
+        "--preview-link", default="", help="with --preview, link the banner to this URL"
+    )
+    parser.add_argument(
+        "--preview-link-text", default="", help="with --preview-link, the link text"
+    )
     args = parser.parse_args()
 
     cfg = load_config(args.config)
     if args.preview:
-        cfg = preview_config(args.preview, cfg)
+        cfg = preview_config(
+            args.preview, cfg, args.preview_link.strip(), args.preview_link_text.strip()
+        )
     if cfg is None:
         return
 
