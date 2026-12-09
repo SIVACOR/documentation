@@ -63,6 +63,31 @@ A copy is also on the [Ubuntu key server](https://keyserver.ubuntu.com/pks/looku
 That server accepts uploads from anyone, so it is a convenience, not a source
 of trust: confirm the fingerprint against this page.
 
+(signing-key-certifications)=
+### Certifications
+
+The key is certified (signed) by the personal key of one of the site's
+maintainers:
+
+| Signer | Fingerprint | Date | User IDs certified |
+|---|---|---|---|
+| Lars Vilhuber | `B4D4 EE6A 9413 C2AC 5A74  3C72 DF45 F47E 02CC 78B8` | 2026-12-09 | both |
+
+If you have verified that key and trust it to certify others, GnuPG's web of
+trust will then treat the SIVACOR key as valid as well. The certifications are part of the
+[key file](https://docs.sivacor.org/keys/sivacor-trs.asc) above; keys.openpgp.org
+strips them from the keys it serves. To see them, import the key file and the
+signer's key, then list the signatures:
+
+```bash
+gpg --import sivacor-trs.asc
+gpg --keyserver hkps://keys.openpgp.org --recv-keys B4D4EE6A9413C2AC5A743C72DF45F47E02CC78B8
+gpg --check-sigs F7DB48539F207AD4612DC408D8BB2071862AFF4A
+```
+
+Each user ID should show a `sig!` line from `DF45F47E02CC78B8`. Certifications
+do not change the key's fingerprint, and `gpgv` and `tro-utils` ignore them.
+
 (signing-key-list)=
 ## Key list
 
@@ -196,6 +221,7 @@ changed, so an older TRO keeps whatever was current when it was made.
 | 2026-01-30 | User ID `Admin SIVACOR <admin@sivacor.org>` added to the same key. TROs signed after this date embed a copy of the key with both user IDs; the fingerprint is unchanged. |
 | 2026-10 | TRS identifier (`trov:wasAssembledBy` / `@id`) changed from the generic `trs` to `https://sivacor.org/`, with the move to `tro-utils` 0.5. The [key list](#signing-key-list) gives both. |
 | 2026-11-17 | [Key list](#signing-key-list) published. |
+| 2026-12-09 | Key [certified](#signing-key-certifications) by Lars Vilhuber (`B4D4 EE6A … 02CC 78B8`). The key itself and its fingerprint are unchanged. |
 
 The contact address that a TRO gives for SIVACOR (`trov:wasAssembledBy` /
 `trov:contact`) was the placeholder `email@goes.here` in TROs signed before 2025-12-13, such as
