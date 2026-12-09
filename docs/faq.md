@@ -313,7 +313,7 @@ If the step that failed is your setup step, consult `stderr`: that is where Juli
 
 ### What are all these output files?
 
-SIVACOR produces six output files, plus a workflow definition:
+SIVACOR produces seven output files, plus a workflow definition:
 
 ![SIVACOR output files](images/sivacor-downloadable-files.png)
 
@@ -328,6 +328,13 @@ A few [TRACE-related](https://transparency-certified.github.io/) files are produ
 - A **trusted timestamp** file. This file contains a timestamp that is certified by a trusted time server, used in the signing process.
 
 These three files are also included in the `tro` folder inside the replication package.
+
+- A **TRO HMAC Key** (`tro-<ID>.hmac.key`). Every file at every step of the run is
+  fingerprinted with this secret key, so that data you removed with
+  [`.sivacorignore`](step0-prepare.md#excluding-files-from-final-package) cannot be guessed from
+  its fingerprint. It is needed only to check the package you *uploaded* against the record. It is
+  **not** in the replication package, and you should not publish it: share it only with people
+  entitled to your restricted data. See [About the TRO HMAC key](#tro-hmac-key).
 
 - A **workflow definition**, a small YAML file recording the software, versions and main
   files this run used. It is not part of the signed package, and is not evidence of
@@ -364,53 +371,28 @@ pipx install tro-utils
 ::::{admonition} Verifying the integrity of the TRO Declaration
 :class: tip dropdown
 
-You can verify that the TRO Declaration has not been modified since it was signed by running:
-
-```bash
-tro-utils verify-timestamp /path/to/tro/(UUID).jsonld 
-```
-
-which might yield something like this:
-
-```bash
-> tro-utils verify-timestamp tro/tro-696d3b46adffb76fef0d83bc.jsonld 
-Using configuration from /etc/ssl/openssl.cnf
-Warning: certificate from '/tmp/tmpuw0g59lb' with subject '/O=Free TSA/OU=TSA/description=This certificate digitally signs documents and time stamp requests made using the freetsa.org online services/CN=www.freetsa.org/emailAddress=busilezas@gmail.com/L=Wuerzburg/C=DE/ST=Bayern' is not a CA cert
-Verification: OK
-```
-
-It is OK to ignore the warning, the important part is the `Verification: OK` line.
-
-This shows that the declaration and signature have not changed since they were
-timestamped. It does not show *who* signed them: for that, check the signature
-against the SIVACOR signing key, as described in
+The trusted timestamp (the `.tsr` file in the `tro` folder) shows that the TRO Declaration and
+its signature have not changed since they were timestamped. It does not show *who* signed them:
+for that, check the signature against the SIVACOR signing key, as described in
 [Checking a TRO's signature](#checking-the-signature).
+
+See the [`tro-utils` documentation](https://tro-utils.readthedocs.io/en/latest/usage.html#commands)
+for how to run either check.
 
 ::::
 
 ::::{admonition} Verifying the arrangements
 :class: tip dropdown
 
-You can verify that the arrangements in the TRO Declaration correspond to the files you downloaded by running:
+The TRO Declaration records the files at every step of the run as *arrangements*. Check the
+`project/` folder of the unzipped `Replicated Package` against the **last** arrangement: it is the
+published package, it must match, and no key is needed. The earlier ones record the files before
+and during the run, so they are expected not to match the final folder. `arrangement/0` is the
+package you uploaded: checking your upload against it needs the [TRO HMAC key](#tro-hmac-key).
 
-```bash
-tro-utils verify-package path/to/tro/(UUID).jsonld path/to/files
-```
-
-For instance, in the standard SIVACOR download, the following will generically work
-
-```bash
-> tro-utils verify-package tro/tro-\*.jsonld project/
-```
-
-yielding
-
-```bash
-Verifying that arrangement 'arrangement/0' matches package contents of 'project/' ✗
-Verifying that arrangement 'arrangement/1' matches package contents of 'project/' ✓
-```
-
-This indicates that there are two arrangements (`0` and `1`) recorded in the package, but only arrangement `1` matches the files in the `project/` folder, presumably because some files were either modified, added, or deleted from arrangement `0`. In the context of SIVACOR, arrangement `0` are the files you uploaded.
+The [tutorial on checking integrity](#checking-integrity-of-tro) explains each check, and the
+[`tro-utils` documentation](https://tro-utils.readthedocs.io/en/latest/usage.html#commands) how to
+run it.
 
 ::::
 

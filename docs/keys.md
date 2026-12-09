@@ -72,7 +72,7 @@ machine-readable list at
 **<https://docs.sivacor.org/keys/sivacor-trs-keys.json>**
 
 It follows the [TRS key list format](https://github.com/transparency-certified/tro-utils/issues/36#issuecomment-6926934721)
-that `tro-utils verify-signature --trs-keys` reads, and like the key file it is
+that `tro-utils` reads when checking a signature, and like the key file it is
 included into this page from the file served at that address:
 
 ```{literalinclude} ../keys/sivacor-trs-keys.json
@@ -95,35 +95,19 @@ A key is never removed from the list, so TROs it signed stay verifiable.
 (checking-the-signature)=
 ## Checking a TRO's signature
 
-With [`tro-utils`](https://github.com/transparency-certified/tro-utils) 0.5.3
-or later, check the signature against the key list:
-
-```bash
-curl -fsSO https://docs.sivacor.org/keys/sivacor-trs-keys.json
-tro-utils verify-signature tro/tro-<id>.jsonld --trs-keys sivacor-trs-keys.json
-```
-
-A valid signature looks like this:
-
-```
-Signature: OK
-Signed by: Admin SIVACOR <admin@sivacor.org>
-Key fingerprint: F7DB48539F207AD4612DC408D8BB2071862AFF4A
-Key listed in: sivacor-trs-keys.json (current)
-Timestamp: 2026-09-20T09:06:42+00:00
-```
-
-The list vouches for the key's fingerprint, so `tro-utils` can take the key
-itself from the TRO. It also checks the TRO's trusted timestamp (the `.tsr`
+[`tro-utils`](https://github.com/transparency-certified/tro-utils) checks a
+TRO's signature against the [key list](#signing-key-list) above; see its
+[documentation](https://tro-utils.readthedocs.io/en/latest/usage.html#commands)
+for how. The list vouches for the key's fingerprint, so `tro-utils` can take the
+key itself from the TRO. It also checks the TRO's trusted timestamp (the `.tsr`
 file) and judges the key as it stood at that time, so a TRO stays verifiable
-after its key is retired. To take the key from the canonical file instead of
-the TRO, add `--keyring sivacor-trs.asc` after downloading it.
+after its key is retired. A valid signature names the fingerprint
+[above](#signing-key-fingerprint).
 
 :::{note}
 TROs that SIVACOR made until about the end of March 2026 use an earlier draft
 of the TRO vocabulary; their declaration has no `trov:vocabularyVersion`.
-Current versions of `tro-utils` cannot read them, and stop with *"Your TRO was
-created with an older version of the TRO vocabulary"*. Check their signature
+Current versions of `tro-utils` may refuse to read them. Check their signature
 with GnuPG, as below. Their signature is just as valid; only the tool has
 moved on.
 :::
@@ -161,7 +145,7 @@ embedded key agree with each other, which a forged TRO also achieves.
 :::
 
 `gpgv` does not look at the trusted timestamp (the `.tsr` file). Check it
-separately, with `tro-utils verify-timestamp`; see [the FAQ](#checking-tro-files).
+separately, with `tro-utils`; see [the FAQ](#checking-tro-files).
 It proves *when* the declaration and signature existed, which is what keeps a
 TRO verifiable after the key that signed it is retired.
 
@@ -180,8 +164,8 @@ TRO verifiable after the key that signed it is retired.
   reject the signature outright. For a TRO signed before that date, the
   evidence that it is genuine is its trusted timestamp, which proves the
   signature already existed while the key was still trustworthy.
-  `tro-utils verify-signature --trs-keys` makes that comparison itself: it
-  accepts such a TRO, with a warning, and rejects one timestamped later.
+  `tro-utils`, given the key list, makes that comparison itself: it accepts
+  such a TRO, with a warning, and rejects one timestamped later.
 
 (key-history)=
 ## History
