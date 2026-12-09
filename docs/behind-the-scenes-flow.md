@@ -59,6 +59,11 @@ At this point, the uploaded archive is unpacked.
 
 An [arrangement](https://transparency-certified.github.io/trace-specification/docs/trov-vocabulary/#arrangements-and-locations) captures checksums, time stamps, and file path of all files in the workspace. This is the first one: it should correspond exactly to the unpacked archive.
 
+Before it is taken, SIVACOR generates a random key for this submission. Every arrangement's
+checksums are computed with it (HMAC-SHA-256), so that files later removed by `.sivacorignore`
+cannot be identified by guessing their contents. The key is returned to you, separately from the
+package; see [About the TRO HMAC key](#tro-hmac-key).
+
 ## Setting up the software, and running the code.
 
 
@@ -110,7 +115,9 @@ In this example, there were two steps, which are also displayed for the user at 
 
 ## Cleaning up
 
-Since every job can also remove files, via the [`.sivacorignore`](step0-prepare.md#excluding-files-from-final-package) mechanism, the last step is another arrangement, capturing the final state of the workspace.
+Since every job can also remove files, via the [`.sivacorignore`](step0-prepare.md#excluding-files-from-final-package) mechanism, the last step is another arrangement, capturing the final state of the workspace. It is recorded for every job, even when nothing was removed, and the description of the removal step states how many files were removed (`0 files removed`, `3 files removed`, ...).
+
+This final arrangement is the only one whose checksums are also computed with the standard SHA-256 algorithm, in addition to the keyed one. That is what lets anyone verify the published package without the key, while the files that were removed are only ever recorded with the keyed checksum.
 
 :::{admonition}
 :class: seealso

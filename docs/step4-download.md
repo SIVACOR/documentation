@@ -15,6 +15,13 @@ You can now download the `Replicated Package`, a ZIP file that contains your ori
 
 The components can also be individually downloaded. 
 
+One of them is **not** in the ZIP file: the **`TRO HMAC Key (keep private)`**. SIVACOR fingerprints
+every file at every step of your run with this secret key, so that data removed by
+[`.sivacorignore`](step0-prepare.md#excluding-files-from-final-package) cannot be guessed from
+its fingerprint. You need it only to prove that the package you *uploaded* is the one SIVACOR ran.
+Keep it, do not publish it, and share it only with people entitled to your restricted data — see
+[About the TRO HMAC key](#tro-hmac-key). Anyone can check the published package without it.
+
 You can also download a `Workflow definition` — a small YAML file describing the software, versions and main files this run used. It is not part of the signed . It can be used to reproduce the same setup later by importing it on the submission page, instead of filling the form in by hand (see
 [Optional chained runs](step2-choosing-image.md#chained-runs-steps)).
 
@@ -44,6 +51,9 @@ logs included.
 
 SIVACOR only briefly retains your results (see [privacy policy](https://submit.sivacor.org/privacy)). To keep your own results, you **must** download results.
 
+This includes the **TRO HMAC key**: SIVACOR keeps no other copy, so once the submission is deleted
+yours is the only one.
+
 ::::
 
 ::::{danger}
@@ -57,7 +67,7 @@ SIVACOR only briefly retains your results (see [privacy policy](https://submit.s
 
 ::::{hint}
 
-You should provide the `Replicated Package` ZIP file to the journal where you are submitting your article.
+You should provide the `Replicated Package` ZIP file to the journal where you are submitting your article. Do not include the TRO HMAC key in what you publish.
 
 :::{admonition} AEA Journals
 :class: seealso dropdown

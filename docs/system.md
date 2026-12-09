@@ -138,7 +138,11 @@ Coming: Uses the terms used in the actual specification.
 
 **Process**:
 
-- This is always the last step.
+- This is always the last step, and it is recorded even when no file is removed.
+- Its description states how many files were removed, e.g. `SIVACOR Workspace pruning step (0 files removed)`.
+- The arrangement it produces is the only one fingerprinted with standard SHA-256 as well as the
+  submission's secret HMAC key, so the published package can be checked by anyone while removed
+  files cannot be guessed from their fingerprints (see [About the TRO HMAC key](#tro-hmac-key)).
 - Parses the `.sivacorignore` file from the user-provided ZIP file
 - Applies pattern matching to identify files and directories to exclude
 - Filters the output artifacts based on the ignore rules

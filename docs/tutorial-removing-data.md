@@ -37,6 +37,18 @@ output/
 
 after the run (note removal of `data/raw`).
 
+## What the TRO records about removed files
+
+The signed record (TRO) lists `data/raw/file1.csv` in the snapshots taken before removal, so a
+reader can see that it existed and was removed; the description of the removal step also gives
+the number of files removed. Its contents stay protected. Each file is fingerprinted with a secret
+key generated for your submission, the [TRO HMAC key](#tro-hmac-key), so nobody without that key
+can test a guess about what `file1.csv` contained. Only the files left after removal also get the
+standard fingerprints anyone can check.
+
+File and folder **names** are not protected. Name restricted files so the name itself reveals
+nothing confidential.
+
 :::{note} A more detailed worked example with sample code can be found here:
 
 [SIVACOR/sivacor-test-r-sivacorignore](https://github.com/SIVACOR/sivacor-test-r-sivacorignore)
