@@ -1,7 +1,7 @@
 :::::{div}
 :class: sivacor-footer col-screen flex flex-col items-center
 
-<!-- Institutional logos, one pair per colour scheme -->
+% Institutional logos, one pair per colour scheme
 
 ::::{div}
 :class: hidden dark:block my-0
