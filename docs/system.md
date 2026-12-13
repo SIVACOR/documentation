@@ -132,6 +132,9 @@ Coming: Uses the terms used in the actual specification.
   granted — one of each per submission
 
 
+% Linked from every signed TRO (rdfs:seeAlso on the pruning step,
+% girder-sivacor#181): keep this label even if the heading changes.
+(trp-artifact-filtering)=
 ## TRP: Artifact Filtering
 
 **Purpose**: Process and filter research artifacts according to `.sivacorignore` specifications before publication.
