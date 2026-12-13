@@ -227,6 +227,8 @@ Each setting applies to the **whole** submission.
 - [**Worker Size**](#worker-size): the type of machine your submission runs on
 - [**Extra Scratch Disk**](#scratch-disk): a temporary disk in addition to the machine's own disk space
 - [**Environment Secrets**](#environment-secrets): values passed to your code as environment variables. 
+- [**Keyed Hashing**](#keyed-hashing): protects the contents of restricted files you remove with
+  `.sivacorignore`. Off by default.
 
 
 ::::{note} Additional resource: Increased machine size
@@ -334,6 +336,41 @@ Secrets imported from a file are placed in the form and sent with the submission
 :::
 
 :::::
+
+::::{note} Protecting removed data: Keyed Hashing
+:name: keyed-hashing
+:class: dropdown
+
+The signed record of your run (the TRO) fingerprints every file at every step, including files
+that [`.sivacorignore`](step0-prepare.md#excluding-files-from-final-package) later removes from
+the published package. By default these are standard SHA-256 fingerprints, which anyone can
+compute. For a small or predictable file — a short table of incomes, a list of firm identifiers —
+someone could guess its contents, fingerprint the guess, and compare.
+
+**If your package contains restricted data that you remove with `.sivacorignore`, turn on Keyed
+Hashing.** SIVACOR then generates a secret key for your submission and fingerprints every file
+with it (HMAC-SHA-256), so nobody without the key can test a guess. The published package can
+still be checked by anyone: its files also get standard fingerprints, after the removal.
+
+![Keyed Hashing switch](images/sivacor-keyed-hashing.png)
+
+With it on, you receive one more download, the **TRO HMAC key**, which you must keep and must not
+publish. See [About the TRO HMAC key](#tro-hmac-key) for what it protects, what it does not, and
+who to share it with. If you remove nothing, or only files that could be published anyway, leave
+it off: there is then no key to keep.
+
+:::{admonition} Workflow YAML Example
+:class:  tip
+
+```yaml
+keyed_hashing: true
+```
+
+A `Workflow definition` downloaded from a run that used Keyed Hashing includes this line.
+
+:::
+
+::::
 
 ## Submitting jobs
 
