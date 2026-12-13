@@ -43,8 +43,8 @@ input data during the run, but  keep it out of the package you publish.
 
 The TRO records every file at every step, removed ones included. To protect a removed file's
 **contents**, turn on [Keyed Hashing](#keyed-hashing) when you submit: its fingerprint is then
-computed with a secret key that only you receive (the [TRO HMAC key](#tro-hmac-key)), so nobody
-can confirm a guess about what the file contained. Without it, the fingerprint is a standard
+computed with a secret key that you receive (the [TRO HMAC key](#tro-hmac-key)), so nobody
+without it can confirm a guess about what the file contained. Without it, the fingerprint is a standard
 SHA-256 that anyone can compare a guess against. Its
 **name, location and file type** remain visible, as does the number of files removed. Do not put
 confidential information in file or folder names.

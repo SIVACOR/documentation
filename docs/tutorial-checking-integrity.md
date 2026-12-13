@@ -8,8 +8,8 @@ With it, you, a data editor, or a future reader can check that
 1. the record itself has not been altered since SIVACOR signed it,
 2. the published package is exactly what SIVACOR produced — **anyone can do this**, and
 3. the package you originally uploaded is the one SIVACOR ran — if you turned on
-   [Keyed Hashing](#keyed-hashing), this needs the [TRO HMAC key](#tro-hmac-key), which only
-   you receive.
+   [Keyed Hashing](#keyed-hashing), this needs the [TRO HMAC key](#tro-hmac-key), which you
+   receive.
 
 These checks are done with [`tro-utils`](https://github.com/transparency-certified/tro-utils).
 This page explains what to check and which SIVACOR files to use; for how to run each check, see
@@ -101,9 +101,10 @@ or folder names.
 
 - **It is not inside the `Replicated Package`**, deliberately: that ZIP file is what you publish
   and hand to the journal. The key is a separate download, `tro-<ID>.hmac.key`.
-- **Download it before the submission is deleted.** SIVACOR deletes submissions when you start
-  a new run and after 14 days; after that, your copy is the only one, and without it nobody can
-  check arrangements that contain removed data.
+- **Download it before the submission is deleted.** Until then SIVACOR stores the key with your
+  submission, where its administrators can read it, as they can your uploaded package. It is
+  deleted with the submission, when you start a new run or after 14 days; after that, your copy
+  is the only one, and without it nobody can check arrangements that contain removed data.
 - **Share it only with people entitled to the restricted data**: a data editor auditing the run in
   a secure environment, or a researcher who obtains the same restricted data and wants to confirm
   they are starting from exactly the inputs you used. Anyone holding both the key and the TRO can

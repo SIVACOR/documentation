@@ -52,8 +52,8 @@ logs included.
 
 SIVACOR only briefly retains your results (see [privacy policy](https://submit.sivacor.org/privacy)). To keep your own results, you **must** download results.
 
-This includes the **TRO HMAC key**, if you have one: SIVACOR keeps no other copy, so once the submission is deleted
-yours is the only one.
+This includes the **TRO HMAC key**, if you have one: SIVACOR deletes its copy with the
+submission, after which yours is the only one.
 
 ::::
 
