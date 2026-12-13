@@ -15,8 +15,9 @@ You can now download the `Replicated Package`, a ZIP file that contains your ori
 
 The components can also be individually downloaded. 
 
-One of them is **not** in the ZIP file: the **`TRO HMAC Key (keep private)`**. SIVACOR fingerprints
-every file at every step of your run with this secret key, so that data removed by
+If you turned on [Keyed Hashing](#keyed-hashing), one of them is **not** in the ZIP file: the
+**`TRO HMAC Key (keep private)`**. SIVACOR fingerprints every file at every step of your run with
+this secret key, so that data removed by
 [`.sivacorignore`](step0-prepare.md#excluding-files-from-final-package) cannot be guessed from
 its fingerprint. You need it only to prove that the package you *uploaded* is the one SIVACOR ran.
 Keep it, do not publish it, and share it only with people entitled to your restricted data — see
@@ -51,8 +52,8 @@ logs included.
 
 SIVACOR only briefly retains your results (see [privacy policy](https://submit.sivacor.org/privacy)). To keep your own results, you **must** download results.
 
-This includes the **TRO HMAC key**: SIVACOR keeps no other copy, so once the submission is deleted
-yours is the only one.
+This includes the **TRO HMAC key**, if you have one: SIVACOR deletes its copy with the
+submission, after which yours is the only one.
 
 ::::
 
