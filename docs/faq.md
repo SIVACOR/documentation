@@ -313,7 +313,8 @@ If the step that failed is your setup step, consult `stderr`: that is where Juli
 
 ### What are all these output files?
 
-SIVACOR produces seven output files, plus a workflow definition:
+SIVACOR produces six output files — seven with [Keyed Hashing](#keyed-hashing) — plus a workflow
+definition:
 
 ![SIVACOR output files](images/sivacor-downloadable-files.png)
 
@@ -329,8 +330,9 @@ A few [TRACE-related](https://transparency-certified.github.io/) files are produ
 
 These three files are also included in the `tro` folder inside the replication package.
 
-- A **TRO HMAC Key** (`tro-<ID>.hmac.key`). Every file at every step of the run is
-  fingerprinted with this secret key, so that data you removed with
+- A **TRO HMAC Key** (`tro-<ID>.hmac.key`), only if you turned on
+  [Keyed Hashing](#keyed-hashing). Every file at every step of the run is fingerprinted with
+  this secret key, so that data you removed with
   [`.sivacorignore`](step0-prepare.md#excluding-files-from-final-package) cannot be guessed from
   its fingerprint. It is needed only to check the package you *uploaded* against the record. It is
   **not** in the replication package, and you should not publish it: share it only with people
@@ -388,7 +390,8 @@ The TRO Declaration records the files at every step of the run as *arrangements*
 `project/` folder of the unzipped `Replicated Package` against the **last** arrangement: it is the
 published package, it must match, and no key is needed. The earlier ones record the files before
 and during the run, so they are expected not to match the final folder. `arrangement/0` is the
-package you uploaded: checking your upload against it needs the [TRO HMAC key](#tro-hmac-key).
+package you uploaded: if the submission used [Keyed Hashing](#keyed-hashing), checking your
+upload against it needs the [TRO HMAC key](#tro-hmac-key).
 
 The [tutorial on checking integrity](#checking-integrity-of-tro) explains each check, and the
 [`tro-utils` documentation](https://tro-utils.readthedocs.io/en/latest/usage.html#commands) how to

@@ -41,10 +41,14 @@ after the run (note removal of `data/raw`).
 
 The signed record (TRO) lists `data/raw/file1.csv` in the snapshots taken before removal, so a
 reader can see that it existed and was removed; the description of the removal step also gives
-the number of files removed. Its contents stay protected. Each file is fingerprinted with a secret
-key generated for your submission, the [TRO HMAC key](#tro-hmac-key), so nobody without that key
-can test a guess about what `file1.csv` contained. Only the files left after removal also get the
-standard fingerprints anyone can check.
+the number of files removed.
+
+Whether its **contents** are protected depends on [Keyed Hashing](#keyed-hashing), which is off
+by default. Off, every file is recorded with a standard SHA-256 fingerprint, so someone who can
+guess what `file1.csv` contained can confirm the guess. On, each file is fingerprinted with a
+secret key generated for your submission, the [TRO HMAC key](#tro-hmac-key), so nobody without
+that key can test a guess; only the files left after removal also get the standard fingerprints
+anyone can check. **Turn it on when you remove restricted data.**
 
 File and folder **names** are not protected. Name restricted files so the name itself reveals
 nothing confidential.
