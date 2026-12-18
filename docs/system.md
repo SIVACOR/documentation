@@ -77,6 +77,7 @@ destroyed with the machine — see [extra scratch disk](step2-choosing-image.md#
 about the record of your run changes: the files are in the usual working directory and are hashed
 into the TRO like any other.
 
+(limits)=
 ### Limits
 
 - **Run time.** A run is stopped after **7 days**.
@@ -100,9 +101,10 @@ A TRO is an aggregation of computational research artifacts, records of their ex
 
 A TRO says what SIVACOR guaranteed about each step of a run. Each of those claims is backed by a
 **capability** SIVACOR declares — something the system itself enforces, whatever the replication
-package does — and the TRO names the capability that backs each claim. SIVACOR declares the four
+package does — and the TRO names the capability that backs each claim. SIVACOR declares the
 [capabilities](https://transparency-certified.github.io/trace-specification/docs/trov-vocabulary/#predefined-values-trs-capability-types)
-below.
+below. The first four are declared in every TRO; the last three only in TROs whose
+`trov:vocabularyVersion` is `"0.2"` (see [which version a TRO uses](tutorial-checking-integrity.md#which-tro-utils)).
 
 Each has a permanent identifier under `https://sivacor.org/trs/`, which leads to its section on
 this page.
@@ -179,6 +181,49 @@ is how SIVACOR configures the container it creates for each step. That configura
 each step's performance data in the TRO (`sivacor:DockerRunArgs`, with the values of any secrets
 removed), so a reader can see what was enforced for that step.
 
+(trs-capability-local-input-data)=
+### Local input data
+
+|                |                                                                                       |
+|----------------|---------------------------------------------------------------------------------------|
+| Identifier     | `https://sivacor.org/trs/capability/local-input-data`                                 |
+| Capability     | `trov:CanRequireInputDataLocalBeforeRun`                                              |
+| Backs the claim | `trov:RequiredInputDataLocalBeforeRun`, made only for steps run with **Net Isolation** on |
+
+A step run with [network isolation](step2-choosing-image.md#network-isolation) can use only what is
+on the machine when it starts: your project as the previous step left it, its temporary directory
+and, for Stata images, the license file. With no network, nothing can be fetched while it runs, so
+everything it used was there before it began. A step run with isolation off could download data or
+software while it runs, and makes no such claim.
+
+(trs-capability-input-exclusion)=
+### Input exclusion
+
+|                |                                                                                  |
+|----------------|----------------------------------------------------------------------------------|
+| Identifier     | `https://sivacor.org/trs/capability/input-exclusion`                             |
+| Capability     | `trov:CanExcludeInputs`                                                          |
+| Backs the claim | `trov:InputsExcluded`, a [claim about the whole TRO](#tro-claims)               |
+
+[Artifact filtering](#trs-procedure-workspace-pruning) can remove files you submitted from the
+published package. It does so only by its rules — SIVACOR's default patterns and those in your
+`.sivacorignore` — and the TRO records what it removed: the file listing taken before the first step
+names every file you submitted, with its fingerprint, and the listing taken after filtering names
+what was kept.
+
+(trs-capability-output-exclusion)=
+### Output exclusion
+
+|                |                                                                                  |
+|----------------|----------------------------------------------------------------------------------|
+| Identifier     | `https://sivacor.org/trs/capability/output-exclusion`                            |
+| Capability     | `trov:CanExcludeOutputs`                                                         |
+| Backs the claim | `trov:OutputsExcluded`, a [claim about the whole TRO](#tro-claims)              |
+
+The same filtering, applied to files your workflow created: a file the run wrote and a rule matches,
+such as a temporary file, is left out of the published package. The listing taken after the last
+step names it with its fingerprint, and the listing taken after filtering does not.
+
 ## TRPs: Trusted Research Performances
 
 Each step of your workflow, and the filtering that follows the last one, is recorded as a **Trusted
@@ -244,3 +289,35 @@ The last step of every run, which removes the files the published package should
 - Project space from all previous TRPs
 - `.sivacorignore` configuration file
 
+(tro-claims)=
+## TRO claims
+
+A TRO whose `trov:vocabularyVersion` is `"0.2"` can also make claims about the TRO as a whole, as
+well as about each step. SIVACOR works them out from the finished record when it signs the TRO, so
+they cannot disagree with it, and makes each only when the record shows it holds. A TRO that does
+not make one of these claims says nothing either way.
+
+|                              | Made when                                                   | Backed by                                      |
+|------------------------------|-------------------------------------------------------------|------------------------------------------------|
+| `trov:IdentifiesAllInputData` | every step of the workflow ran with **Net Isolation** on   | each step's `trov:RequiredInputDataLocalBeforeRun` claim |
+| `trov:InputsExcluded`        | artifact filtering removed a file you submitted             | [Input exclusion](#trs-capability-input-exclusion) |
+| `trov:OutputsExcluded`       | artifact filtering removed a file your workflow created     | [Output exclusion](#trs-capability-output-exclusion) |
+
+**`trov:IdentifiesAllInputData` depends on how you set up your workflow.** When every step runs
+isolated, nothing could be read but your package and what earlier steps made from it, and the TRO
+fingerprints all of that, so it identifies every input the analysis had. A single step with
+isolation off, such as a step that installs packages, is enough for SIVACOR not to make the claim:
+that step could have downloaded data the TRO never saw. Steps using MATLAB/Dynare images always run
+with isolation off ([MATLAB environments](images.md)), so a workflow using them does not get this
+claim.
+
+A file counts as one you submitted if it was in the package before the first step ran, even if a
+step later changed it; any other file filtering removed counts as one your workflow created.
+
+SIVACOR never makes these claims, and does not declare the capabilities behind them:
+
+- **That input data persists after the run** (`trov:InputDataPersistedAfterRun`): submissions are
+  deleted [14 days](#limits) after they are submitted.
+- **That the TRO package includes all the code, input data or output data**
+  (`trov:CodeIncludedInTROPackage`, `trov:AllInputDataIncludedInTROPackage`,
+  `trov:OutputDataIncludedInTROPackage`): artifact filtering removes files by design.
