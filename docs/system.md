@@ -147,6 +147,10 @@ all: its container is created with networking disabled, so it has no network int
 loopback, and nothing outside it can be reached. A step run with isolation off makes no claim about
 the network, and the TRO says nothing about it for that step.
 
+MATLAB/Dynare images check out their license from a license server over the network, so steps using
+them have to run with isolation off, and their TROs make no Internet isolation claim for those steps
+— see [MATLAB environments](images.md).
+
 (trs-capability-non-interactive-execution)=
 ### Non-interactive execution
 
