@@ -40,6 +40,7 @@ size_table = HTML(table)
 
 SIVACOR operates through a series of Trusted Research Performances (TRPs) that ensure computational reproducibility. TRPs are standardized, verifiable processes that form the foundation of transparent computational research. For more information about TRPs, see the [TRACE Specification](https://transparency-certified.github.io/trace-specification/docs/trov-vocabulary/).
 
+(hardware-capabilities)=
 ## Hardware capabilities
 
 Every submission runs on its own virtual machine, created when your job starts and
@@ -97,24 +98,89 @@ A TRO is an aggregation of computational research artifacts, records of their ex
 
 ## TRS: Trusted Research System
 
-SIVACOR has the following TRS [capabilities](https://transparency-certified.github.io/trace-specification/docs/trov-vocabulary/#predefined-values-trs-capability-types):
+A TRO says what SIVACOR guaranteed about each step of a run. Each of those claims is backed by a
+**capability** SIVACOR declares — something the system itself enforces, whatever the replication
+package does — and the TRO names the capability that backs each claim. SIVACOR declares the four
+[capabilities](https://transparency-certified.github.io/trace-specification/docs/trov-vocabulary/#predefined-values-trs-capability-types)
+below.
 
-:::{warning}
+Each has a permanent identifier under `https://sivacor.org/trs/`, which leads to its section on
+this page.
 
-Coming: Needs to be parsed from TRS specification upon rebuild. 
+% The labels below are the targets of the permanent identifiers
+% https://sivacor.org/trs/<kind>/<slug>, which redirect to #trs-<kind>-<slug> on this page.
+% Never rename or remove one, whatever happens to the headings.
 
-:::
+(trs-capability-environment-isolation)=
+### Environment isolation
 
+|                |                                                                 |
+|----------------|-----------------------------------------------------------------|
+| Identifier     | `https://sivacor.org/trs/capability/environment-isolation`      |
+| Capability     | `trov:CanIsolateEnvironment`                                    |
+| Backs the claim | `trov:EnvironmentIsolation`, made for every step of every run  |
+
+Your code cannot reach anything on the machine outside the container it runs in. Each step runs in
+a container that sees only:
+
+- your project, at `/workspace`;
+- a temporary directory, `/tmp`, belonging to this submission alone;
+- for Stata images, the Stata license file, read-only.
+
+It runs as an unprivileged user and cannot control the container engine. Except in MATLAB/Dynare
+images, whose software has to write to its own home directory, the container's own filesystem is
+read-only, so only `/workspace` and `/tmp` can be written to. Each submission also has a [virtual
+machine of its own](#hardware-capabilities), created for it and destroyed afterwards, so nothing
+from another researcher's run is present.
+
+(trs-capability-internet-isolation)=
+### Internet isolation
+
+|                |                                                                         |
+|----------------|-------------------------------------------------------------------------|
+| Identifier     | `https://sivacor.org/trs/capability/internet-isolation`                 |
+| Capability     | `trov:CanProvideInternetIsolation`                                      |
+| Backs the claim | `trov:InternetIsolation`, made only for steps run with **Net Isolation** on |
+
+A step run with [network isolation](step2-choosing-image.md#network-isolation) has no network at
+all: its container is created with networking disabled, so it has no network interface other than
+loopback, and nothing outside it can be reached. A step run with isolation off makes no claim about
+the network, and the TRO says nothing about it for that step.
+
+(trs-capability-non-interactive-execution)=
+### Non-interactive execution
+
+|                |                                                                     |
+|----------------|---------------------------------------------------------------------|
+| Identifier     | `https://sivacor.org/trs/capability/non-interactive-execution`      |
+| Capability     | `trov:CanPreventAuthorIntervention`                                 |
+| Backs the claim | `trov:NonInteractiveExecution`, made for every step of every run   |
+
+Once a run starts, nobody can change it. No terminal or input is attached to the container, and
+there is no way to log in to the machine or the container running it. The run works on its own copy
+of your package, on that machine, so nothing you do on the website reaches it. The one action you
+have during a run is to cancel it, which ends the run.
+
+(trs-capability-technical-enforcement)=
+### Technical enforcement
+
+|                |                                                                         |
+|----------------|-------------------------------------------------------------------------|
+| Identifier     | `https://sivacor.org/trs/capability/technical-enforcement`              |
+| Capability     | `trov:CanEnforceCapabilitiesTechnically`                                |
+| Backs the claim | `trov:CapabilitiesTechnicallyEnforced`, made for every step of every run |
+
+Everything above is enforced by software, not by policy or by trust in the replication package: it
+is how SIVACOR configures the container it creates for each step. That configuration is recorded in
+each step's performance data in the TRO (`sivacor:DockerRunArgs`, with the values of any secrets
+removed), so a reader can see what was enforced for that step.
+
+(trs-procedure-container-run)=
 ## TRP: Container Execution
 
+**Identifier**: `https://sivacor.org/trs/procedure/container-run`
 
-:::{warning}
-
-Coming: Uses the terms used in the actual specification.
-
-:::
-
-**Purpose**: Execute computational research within an  container environment.
+**Purpose**: Execute computational research within a container environment.
 
 **Process**:
 
@@ -136,6 +202,11 @@ Coming: Uses the terms used in the actual specification.
 % girder-sivacor#181): keep this label even if the heading changes.
 (trp-artifact-filtering)=
 ## TRP: Artifact Filtering
+
+% Target of https://sivacor.org/trs/procedure/workspace-pruning. A second,
+% separate target, so that neither label displaces the other.
+(trs-procedure-workspace-pruning)=
+**Identifier**: `https://sivacor.org/trs/procedure/workspace-pruning`
 
 **Purpose**: Process and filter research artifacts according to `.sivacorignore` specifications before publication.
 
