@@ -368,6 +368,9 @@ or
 pipx install tro-utils
 ```
 
+That installs the latest version, which may be too new for an older TRO: see
+[which version of `tro-utils`](#which-tro-utils) to use for yours.
+
 ::::
 
 ::::{admonition} Verifying the integrity of the TRO Declaration

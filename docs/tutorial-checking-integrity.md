@@ -14,8 +14,30 @@ With it, you, a data editor, or a future reader can check that
 These checks are done with [`tro-utils`](https://github.com/transparency-certified/tro-utils).
 This page explains what to check and which SIVACOR files to use; for how to run each check, see
 the [`tro-utils` documentation](https://tro-utils.readthedocs.io/en/latest/usage.html#commands),
-which follows the tool as it changes. Use a recent version: older ones cannot read the keyed
-fingerprints described [below](#tro-hmac-key).
+which follows the tool as it changes.
+
+(which-tro-utils)=
+## Which version of `tro-utils`
+
+The version to use depends on the TRO, not on today's date. Open the TRO Declaration
+(`tro/tro-<ID>.jsonld`, a text file) and look for `trov:vocabularyVersion`:
+
+| `trov:vocabularyVersion` | Use |
+|---|---|
+| `"0.2"` | `tro-utils` 0.8 or later |
+| `"0.1"` | `tro-utils` 0.6 or 0.7: `pip install "tro-utils>=0.6,<0.8"` |
+| absent | GnuPG, to check the signature; see [below](#tro-without-vocabulary-version) |
+
+`tro-utils` 0.8 and later refuse to read a `"0.1"` declaration, and say so: it is not a sign that the
+TRO is damaged. Versions before 0.6 cannot read the [keyed fingerprints](#tro-hmac-key) some
+`"0.1"` TROs contain. If you need to check TROs of both kinds, install each version in its own
+virtual environment.
+
+(tro-without-vocabulary-version)=
+TROs that SIVACOR made until about the end of March 2026 have no `trov:vocabularyVersion`: they use
+an earlier draft of the TRO vocabulary, which current versions of `tro-utils` may not read. Their
+signature is just as valid; check it with GnuPG, as described under
+[Checking a TRO's signature](#checking-the-signature).
 
 ## What is in the package
 

@@ -130,6 +130,8 @@ after its key is retired. A valid signature names the fingerprint
 [above](#signing-key-fingerprint).
 
 :::{note}
+Which version of `tro-utils` reads a TRO depends on the TRO's
+`trov:vocabularyVersion`; see [which version of `tro-utils`](#which-tro-utils).
 TROs that SIVACOR made until about the end of March 2026 use an earlier draft
 of the TRO vocabulary; their declaration has no `trov:vocabularyVersion`.
 Current versions of `tro-utils` may refuse to read them. Check their signature
