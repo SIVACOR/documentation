@@ -181,9 +181,8 @@ removed), so a reader can see what was enforced for that step.
 
 ## TRPs: Trusted Research Performances
 
-Everything SIVACOR does to your package during a run is recorded as a **Trusted Research
-Performance** (TRP), and every TRP follows one of the
-two procedures below. Like the capabilities, each procedure has a permanent identifier under
+Each step of your workflow, and the filtering that follows the last one, is recorded as a **Trusted
+Research Performance** (TRP), and every TRP follows one of the two procedures below. Like the capabilities, each procedure has a permanent identifier under
 `https://sivacor.org/trs/`, which leads to its section on this page.
 
 (trs-procedure-container-run)=
