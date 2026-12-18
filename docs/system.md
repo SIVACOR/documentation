@@ -179,12 +179,23 @@ is how SIVACOR configures the container it creates for each step. That configura
 each step's performance data in the TRO (`sivacor:DockerRunArgs`, with the values of any secrets
 removed), so a reader can see what was enforced for that step.
 
+## TRPs: Trusted Research Performances
+
+Everything SIVACOR does to your package during a run is recorded as a **Trusted Research
+Performance** (TRP), and every TRP follows one of the
+two procedures below. Like the capabilities, each procedure has a permanent identifier under
+`https://sivacor.org/trs/`, which leads to its section on this page.
+
 (trs-procedure-container-run)=
-## TRP: Container Execution
+### Container execution
 
-**Identifier**: `https://sivacor.org/trs/procedure/container-run`
+Runs one step of your workflow: the main file you chose, in the software image you chose.
 
-**Purpose**: Execute computational research within a container environment.
+|                |                                                               |
+|----------------|---------------------------------------------------------------|
+| Identifier     | `https://sivacor.org/trs/procedure/container-run`             |
+| Procedure      | `trov:OperatingProcedure`                                     |
+| Purpose        | Execute computational research within a container environment |
 
 **Process**:
 
@@ -201,18 +212,21 @@ removed), so a reader can see what was enforced for that step.
 - Resource allocation: the machine size the submission asked for, and any extra scratch disk it was
   granted — one of each per submission
 
+(trs-procedure-workspace-pruning)=
+### Artifact filtering
 
 % Linked from every signed TRO (rdfs:seeAlso on the pruning step,
-% girder-sivacor#181): keep this label even if the heading changes.
+% girder-sivacor#181): keep this label even if the heading changes. It is on
+% the paragraph, not the heading, because two labels on one heading replace
+% each other.
 (trp-artifact-filtering)=
-## TRP: Artifact Filtering
+The last step of every run, which removes the files the published package should not contain.
 
-% Target of https://sivacor.org/trs/procedure/workspace-pruning. A second,
-% separate target, so that neither label displaces the other.
-(trs-procedure-workspace-pruning)=
-**Identifier**: `https://sivacor.org/trs/procedure/workspace-pruning`
-
-**Purpose**: Process and filter research artifacts according to `.sivacorignore` specifications before publication.
+|                |                                                                                                       |
+|----------------|-------------------------------------------------------------------------------------------------------|
+| Identifier     | `https://sivacor.org/trs/procedure/workspace-pruning`                                                 |
+| Procedure      | `trov:OperatingProcedure`                                                                             |
+| Purpose        | Process and filter research artifacts according to `.sivacorignore` specifications before publication |
 
 **Process**:
 
