@@ -111,7 +111,7 @@ Note also that many of these "fancier" methods require numerous additional packa
 Each step has a **Net Isolation** toggle. It is
 **off by default**. The toggle is active for that step only.
 
-When network isolation is turned on, your code has **no network access** for the entire step. No API can be called, and no websites can be accessed.
+When network isolation is turned on, your code has **no network access** for the entire step. No API can be called, and no websites can be accessed. No setup code installing packages can be run. Check the [Software images](images.md) page for notes for each software.
 
 :::{important} Turning on network isolation increases the credibility of your analysis.
 :class: dropdown
