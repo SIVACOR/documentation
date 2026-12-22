@@ -79,6 +79,7 @@ project:
         - file: docs/tutorial-removing-data.md
         - file: docs/tutorial-stata-packages.md
         - file: docs/tutorial-checking-integrity.md
+        - file: docs/tutorial-ai-assistant.md
     - file: docs/faq.md
       children:
         - file: docs/debugging.md
